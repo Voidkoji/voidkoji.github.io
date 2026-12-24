@@ -62,7 +62,7 @@ export class World {
     this.pan = { x: 0, y: 0, tx: 0, ty: 0 }; this.pointer = null;
     this.intro = still ? 1 : 0; this.wipe = 1; this.change = 1; this.time = 7; this.night = 0;
     this.tex = {}; this.sparks = []; this.lanterns = []; this.flash = 0; this.shoot = -4;
-    this.quality = 1; this.slow = 0; this.beat = 16.7; this.beats = []; this.catJump = 0;
+    this.quality = 1; this.slow = 0; this.good = 0; this.trust = 11; this.beats = []; this.catJump = 0;
   }
 
   async init(outfit) {
@@ -80,7 +80,7 @@ export class World {
     this.lineBuf = gl.createBuffer(); this.sparkBuf = gl.createBuffer();
     this.birds = [[2, .20], [2, .225], [4, .30], [5, .165], [1, .285], [3, .42]].map(([w, t], i) => ({ w, t, home: true, x: 0, y: 0, vx: 0, vy: 0, wait: 0, flap: i * 1.7, dir: i % 3 ? 1 : -1 }));
     this.kite = { x: .1, y: .8, vx: 0, vy: 0, a: 0 };
-    this.w = 0; this.setOutfit(outfit, true); this.resize(); this.rest();
+    this.w = 0; this.setOutfit(outfit, true); this.resize();
     const load = (n, f) => this.texture(n, `${this.art}${f}.webp`), layer = (n, kinds) => kinds.map(k => load(n + k.toUpperCase(), `${n}-${k}${k === 'a' ? paint : half || paint}`));
     await Promise.all([
       ...['tower', 'bank', 'cumA', 'cumB', 'cumC'].map(n => load(n, `cloud-${n}${half || paint}`)), load('farA', 'far-a' + (half || paint)),
@@ -174,19 +174,23 @@ export class World {
     if (this.titleSpec) this.setTitle(this.titleSpec);
     if (this.ready && !this.still) this.draw(); // a canvas goes black when its size changes, so paint it again before anyone sees that
   }
-  /** Notes how often this screen refreshes while nothing is drawn yet: 16.7 ms on most, 33 on a phone that is saving battery. */
-  rest() {
-    const t = []; let last = 0;
-    const tick = now => { if (last) t.push(now - last); last = now; if (!this.ready && t.length < 40) requestAnimationFrame(tick); else if (t.length > 7) this.beat = t.sort((a, b) => a - b)[Math.floor(t.length * .2)]; };
-    requestAnimationFrame(tick);
+  /** What one whole frame really costs, in milliseconds: paint it and wait until the graphics card is done. */
+  cost() {
+    const gl = this.gl, px = new Uint8Array(4), took = [];
+    for (let i = 0; i < 3; i++) { const t = performance.now(); this.draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); took.push(performance.now() - t); }
+    return Math.min(...took);
   }
-  /** Gets the time between two refreshes, and draws fewer pixels when the machine cannot keep up. */
+  /** Gets the time between two screen refreshes. If they come too slowly and the painting is the reason, it is painted with fewer pixels. */
   pace(ms) {
-    if (this.time < 11 || ms > 400 || this.quality < .5) return;
+    if (this.time < this.trust || ms > 400) return;
     this.beats.push(ms); const n = this.beats.length; if (n < 40 && (n < 8 || this.beats.reduce((a, b) => a + b) < 900)) return;
-    const mid = this.beats.sort((a, b) => a - b)[n >> 1]; this.beats = [];
-    this.slow = mid > Math.max(24, this.beat * 1.45) ? this.slow + 1 : 0;
-    if (this.slow > 1) { this.slow = 0; this.quality -= mid > 60 && this.quality > .7 ? .34 : .17; this.resize(); }
+    const late = this.beats.sort((a, b) => a - b)[n >> 1] > 24; this.beats = [];
+    this.slow = late ? this.slow + 1 : 0; this.good = late ? 0 : this.good + 1;
+    if (this.slow > 1 && this.quality > .5) {
+      const took = this.cost(); this.slow = 0;
+      if (took < 13) this.trust = this.time + 30; // a battery saver or another program is holding the screen back, and fewer pixels would not help
+      else { this.quality -= took > 40 && this.quality > .7 ? .34 : .17; this.resize(); }
+    } else if (this.good > 11 && this.quality < 1) { this.good = 0; if (this.cost() / this.quality ** 2 < 11) { this.quality = 1; this.resize(); } } // it was only a rough moment
   }
   async setOutfit(o, now) {
     const next = readOutfit(o);
