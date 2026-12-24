@@ -42,7 +42,7 @@ If it says GitHub has changes this computer does not have, open a terminal in th
 
 **Good to know**
 - This repository is public, so anyone can read your files, including things you switched off or hid. Keep private things out of the Wardrobe.
-- Hosting is GitHub Pages: free, no card, no expiry. The setting is under Settings, Pages, Source: **GitHub Actions**.
+- Hosting is GitHub Pages: free, no card, no expiry. It is already switched on.
 - To use your own domain later, buy one and add it under Settings, Pages, Custom domain. Then put the new address into **You**, under When someone shares your site.
 
 ## 4. Edit from your phone

@@ -1,11 +1,11 @@
 # Every push to main puts the site online with GitHub Pages.
-# One-time setup in the repository: Settings > Pages > Source > GitHub Actions.
 name: Put the site online
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -29,5 +29,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # GitHub can also publish the plain repository by itself after a push. Let that finish first, so this version is the one that stays.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            left=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=30" --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length' || echo 0)
+            if [ "$left" = "0" ]; then break; fi
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v5
