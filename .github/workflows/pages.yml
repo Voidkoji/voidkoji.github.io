@@ -18,10 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node server/build.js
+      # The site was first online at /site/. Keep that address alive: its files stay for pages that are still open, and visitors go to the main address.
+      - run: |
+          cp -r site public
+          cp -r site public/site
+          cp server/moved.html public/site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: public
   deploy:
     needs: build
     runs-on: ubuntu-latest

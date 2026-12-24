@@ -2,6 +2,7 @@
 import { World } from './world/world.js';
 
 const data = JSON.parse(document.getElementById('data').textContent);
+if (location.search === '?home') history.replaceState(null, '', location.pathname + location.hash); // old addresses arrive with ?home so that the browser fetches a fresh page
 const root = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
