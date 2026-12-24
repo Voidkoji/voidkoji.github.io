@@ -69,7 +69,7 @@ Open **CLAUDE.md**. It explains the whole project to an AI, and has ready-made r
 - **The page is blank or says browsers block it:** you opened `index.html` directly. Use start.bat or start.command.
 - **"The program is not running":** the black window was closed. Start it again. Nothing saved is lost.
 - **A photo will not upload:** iPhones save HEIC files. Set Camera to Most Compatible, or export as JPEG.
-- **The site did not change after Publish:** open the Actions tab in this repository. A red mark there has the reason inside.
+- **The site did not change after Publish:** wait a minute, then press Ctrl+F5 on the site, because browsers keep the old page for up to ten minutes. If it is still old, open the Actions tab in this repository. A red mark there has the reason inside.
 - **You broke something in the code:** run `npm test`. It names what is wrong. GitHub also has every older version.
 
 ## What is in the box
