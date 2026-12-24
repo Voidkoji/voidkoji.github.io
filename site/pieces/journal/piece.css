@@ -1,0 +1,11 @@
+.piece-journal { padding: clamp(80px, 12vh, 130px) 0; }
+.piece-journal .lead { margin-top: 18px; }
+.diary { margin-top: 36px; border-top: 3px solid var(--ink); }
+.diary details { border-bottom: 1.5px solid var(--rule); }
+.diary summary { display: grid; grid-template-columns: 11em minmax(0, 1fr) 24px; align-items: baseline; gap: 6px 20px; padding: 19px 0; cursor: pointer; list-style: none; }
+.diary summary::-webkit-details-marker { display: none; }
+.diary summary::after { content: "+"; font: 400 28px/1 var(--display); text-align: center; color: var(--accent-text); }
+.diary [open] > summary::after { content: "–"; }
+.diary time { color: var(--ink-2); } .diary h3 { font-size: clamp(21px, 2.3vw, 29px); }
+.diary .prose { max-width: 66ch; padding: 0 0 28px calc(11em + 20px); }
+@media (max-width: 720px) { .diary summary { grid-template-columns: minmax(0, 1fr) 24px; } .diary time { grid-column: 1; } .diary h3 { grid-column: 1; } .diary summary::after { grid-area: 1/2/3/3; align-self: center; } .diary .prose { padding-left: 0; } }

@@ -1,0 +1,30 @@
+{
+  "name": "Winter hoodie",
+  "accent": "冬服",
+  "student": "winter",
+  "still": "winter",
+  "hanger": "winter",
+  "about": "Pale morning fog that never quite lifts.",
+  "notes": ["Chai, first cup of three", "Scarf knitted by someone patient", "Hoodie counts as formal wear till March"],
+  "ui": { "accent": "#1f7a68", "accentText": "#1f7a68", "accentInk": "#ffffff", "train": "#f4ece6", "band": "#5a6ea8", "stripe": "#e08a6a" },
+  "world": {
+    "top": ["#7f98d2", "#7a7fc0", "#39447e", "#10183a"],
+    "mid": ["#c5cdec", "#e4b3bd", "#7f7cb0", "#22305e"],
+    "low": ["#fde6d6", "#ffd9ac", "#d9a0a4", "#44588a"],
+    "haze": ["#f5e4e0", "#fbd0b4", "#a88cae", "#36497a"],
+    "lit": ["#fffaf4", "#ffe6c8", "#dcb0b8", "#8a9cce"],
+    "shade": ["#dcd6ee", "#ecbcb8", "#9488b6", "#4e62a0"],
+    "deep": ["#aab4de", "#a897c4", "#646a9e", "#2b3a70"],
+    "sun": ["#fff0de", "#ffcfa0", "#c3a0b4", "#6f82c0"],
+    "shadow": ["#a0abd8", "#8f86ba", "#5e659c", "#34437c"],
+    "farLit": ["#e6dfea", "#efc6b8", "#a08ab0", "#3d5080"],
+    "farShade": ["#c4c8e4", "#c4a4b8", "#7c759f", "#2b3b68"],
+    "glare": ["#fff0d8", "#ffcf94", "#e8a8a0", "#000000"],
+    "rim": ["#ffffff", "#ffe4bc", "#ffc8b8", "#c2d2ff"],
+    "lamp": "#ffd48c", "fogC": ["#f7e9e4", "#fcd8bd", "#aa92b2", "#3a4d7e"], "rainC": "#ffffff", "party": "#ffcf70", "ink": "#2c355c",
+    "titleFace": "#ffffff", "titleFoot": ["#f2e8f2", "#ffe6d2", "#dcc6d8", "#c8d4f2"], "titleShadow": ["#50619f", "#565695", "#252e60", "#0a1028"],
+    "golden": [0.35, 1, 1, 0], "night": [0.1, 0.22, 0.66, 1], "sunPower": [0.22, 0.6, 0.2, 0], "moon": 0.9, "stars": [0, 0, 0.2, 0.7], "streaks": [0.7, 0.8, 0.6, 0.3],
+    "tower": 1, "rimPower": [0.3, 0.7, 0.5, 0.45], "wind": 0.6, "kite": [0.9, 0.9, 0.4, 0], "air": [0.30, 0.28, 0.26, 0.22],
+    "fog": [0.42, 0.38, 0.36, 0.34], "mist": [0.62, 0.55, 0.50, 0.44], "rain": 0, "wet": 0, "fire": 0, "lanterns": 0, "partyOn": 0
+  }
+}

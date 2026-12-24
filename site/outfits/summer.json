@@ -1,0 +1,30 @@
+{
+  "name": "Summer uniform",
+  "accent": "夏服",
+  "student": "summer",
+  "still": "summer",
+  "hanger": "summer",
+  "about": "Clear sky, very large clouds.",
+  "notes": ["The camera goes everywhere", "Jhola: notebook, charger, two pens", "White shirt. Clean until lunch"],
+  "ui": { "accent": "#d4341e", "accentText": "#d4341e", "accentInk": "#ffffff", "train": "#f3ead2", "band": "#23797f", "stripe": "#e8674a" },
+  "world": {
+    "top": ["#1a53cc", "#3b52b4", "#1b2468", "#060b2a"],
+    "mid": ["#3f8fe9", "#c47fa6", "#5b4a9e", "#111b52"],
+    "low": ["#aee6f7", "#ffcb8c", "#ee8d80", "#2a3a86"],
+    "haze": ["#cdeafa", "#ffbf90", "#b8708f", "#26357a"],
+    "lit": ["#fffdf6", "#ffe2b2", "#f2a7a3", "#7385c8"],
+    "shade": ["#c3d7f8", "#f0a09c", "#8d71b6", "#3a4a95"],
+    "deep": ["#86aae6", "#8f74ba", "#4b4592", "#1d2a64"],
+    "sun": ["#fff2de", "#ffb878", "#cf8fa4", "#5a6cba"],
+    "shadow": ["#7b94d8", "#6f66b2", "#474c94", "#29336f"],
+    "farLit": ["#c9e0f3", "#f3ae98", "#8c629a", "#2c3a7a"],
+    "farShade": ["#93bbe5", "#b07ba2", "#5b4b88", "#1c2759"],
+    "glare": ["#fff4d0", "#ffa95a", "#ff8a6c", "#000000"],
+    "rim": ["#ffffff", "#ffc98a", "#ff9f8c", "#a9bcff"],
+    "lamp": "#ffcb74", "fogC": ["#d6edfa", "#ffc79c", "#b06f92", "#26357a"], "rainC": "#dfeaf5", "party": "#ffcf70", "ink": "#1c2342",
+    "titleFace": ["#ffffff", "#fff4e0", "#ffe6e0", "#ffffff"], "titleFoot": ["#dceafd", "#ffd9b8", "#e6b8d0", "#c3cdf5"], "titleShadow": ["#0f3a9c", "#33347f", "#141b50", "#050922"],
+    "golden": [0, 1, 1, 0], "night": [0, 0.12, 0.62, 1], "sunPower": [0, 0.85, 0.32, 0], "moon": 1, "stars": [0, 0, 0.35, 1], "streaks": [0.55, 0.9, 0.7, 0.2],
+    "tower": 1, "rimPower": [0.25, 0.85, 0.6, 0.45], "wind": 1, "kite": [1, 1, 0.6, 0], "air": [0.10, 0.12, 0.10, 0.06],
+    "fog": 0, "mist": 0, "rain": 0, "wet": 0, "fire": 0, "lanterns": 0, "partyOn": 0
+  }
+}

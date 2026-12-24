@@ -1,0 +1,58 @@
+{
+  "settings": {
+    "title": "Abilities",
+    "accent": "技能",
+    "intro": ""
+  },
+  "items": [
+    {
+      "id": "c",
+      "name": "C",
+      "state": "Unlocked",
+      "proof": "Seven small programs, up to an ATM with a PIN lock",
+      "url": "#ep-atm"
+    },
+    {
+      "id": "git",
+      "name": "Git and GitHub",
+      "state": "Unlocked",
+      "proof": "My projects, in the open",
+      "url": "https://github.com/Voidkoji?tab=repositories"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "state": "In training",
+      "proof": "Data structures and algorithms",
+      "url": ""
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "state": "In training",
+      "proof": "@non.literal on Instagram",
+      "url": "https://www.instagram.com/non.literal/"
+    },
+    {
+      "id": "video-editing",
+      "name": "Video editing",
+      "state": "In training",
+      "proof": "Learning Premiere Pro",
+      "url": ""
+    },
+    {
+      "id": "software-engineering",
+      "name": "Software engineering",
+      "state": "Next up",
+      "proof": "",
+      "url": ""
+    },
+    {
+      "id": "ui-design",
+      "name": "UI design",
+      "state": "Next up",
+      "proof": "",
+      "url": ""
+    }
+  ]
+}

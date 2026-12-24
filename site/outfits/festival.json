@@ -1,0 +1,30 @@
+{
+  "name": "Festival kurta",
+  "accent": "晴れ着",
+  "student": "festival",
+  "still": "festival",
+  "hanger": "festival",
+  "about": "Evening sky, strings of lights, sky lanterns and fireworks after dark.",
+  "notes": ["Sparkler: held at arm's length", "Kurta ironed, for once", "Dinner is on every roof at the same time"],
+  "ui": { "accent": "#c4214f", "accentText": "#c4214f", "accentInk": "#ffffff", "train": "#ffe9c4", "band": "#a8245a", "stripe": "#f4a531" },
+  "world": {
+    "top": ["#4b4bb0", "#4a3a9a", "#24195e", "#0d0730"],
+    "mid": ["#e0809a", "#e06a86", "#7a3a86", "#2a1258"],
+    "low": ["#ffd58a", "#ffb765", "#f07a62", "#5c2a72"],
+    "haze": ["#ffc48c", "#ff9f70", "#b0567c", "#451f62"],
+    "lit": ["#ffe9bd", "#ffd49a", "#f59a86", "#a274bc"],
+    "shade": ["#f7a992", "#e78292", "#9a5a9e", "#573a90"],
+    "deep": ["#9a72b8", "#7d56a6", "#4e3580", "#2a1a5c"],
+    "sun": ["#ffcf98", "#ffb06c", "#d8809a", "#7d62ba"],
+    "shadow": ["#7f6bb6", "#6a56a8", "#4b3c88", "#33286e"],
+    "farLit": ["#f6b89a", "#ee9886", "#8c5290", "#3d2468"],
+    "farShade": ["#b47ca8", "#98639c", "#5a3a7c", "#29184e"],
+    "glare": ["#ffc070", "#ff9a50", "#ff7868", "#000000"],
+    "rim": ["#ffe2ac", "#ffc27c", "#ff9c8a", "#ffcf8a"],
+    "lamp": "#ffc766", "fogC": ["#ffc48c", "#ff9f70", "#b0567c", "#451f62"], "rainC": "#ffffff", "party": ["#ffdf90", "#ffd07a", "#ffc062", "#ffbe5c"], "ink": "#231a48",
+    "titleFace": ["#fff8e8", "#fff2dc", "#ffe8d8", "#fff4e0"], "titleFoot": ["#ffdca8", "#ffcf9c", "#f5b8a8", "#f0c890"], "titleShadow": ["#41307f", "#3a2a78", "#1c1148", "#0a0424"],
+    "golden": [1, 1, 1, 0.1], "night": [0.22, 0.38, 0.75, 1], "sunPower": [0.7, 0.8, 0.3, 0], "moon": 0.8, "stars": [0, 0.1, 0.5, 1], "streaks": [0.9, 1, 0.7, 0.2],
+    "tower": 1, "rimPower": [0.8, 0.9, 0.7, 0.7], "wind": 0.7, "kite": [1, 1, 0.5, 0], "air": [0.12, 0.12, 0.10, 0.06],
+    "fog": 0, "mist": 0, "rain": 0, "wet": 0, "fire": [0, 0, 0.6, 1], "lanterns": [0, 0.35, 0.9, 1], "partyOn": [0.45, 0.7, 1, 1.15]
+  }
+}

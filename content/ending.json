@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "title": "Say hello",
+    "accent": "エンディング",
+    "text": "If you want to build something together, talk about cameras, or report a bug on this site, write to me.",
+    "credits": [
+      { "label": "Starring", "value": "{name}" },
+      { "label": "Assistant director and train driver", "value": "The cat" },
+      { "label": "Built with", "value": "Claude, WebGL and a lot of clouds" }
+    ],
+    "last": "To be continued",
+    "lastAccent": "つづく"
+  },
+  "items": []
+}

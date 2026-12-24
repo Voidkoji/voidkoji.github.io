@@ -1,0 +1,192 @@
+{
+  "settings": {
+    "title": "Episodes",
+    "accent": "各話リスト",
+    "intro": "One season per semester. A new episode goes up whenever I finish something.",
+    "seasons": [
+      {
+        "label": "Semester 1",
+        "start": "",
+        "end": "",
+        "finished": true
+      },
+      {
+        "label": "Semester 2",
+        "start": "2027-01-02",
+        "end": "",
+        "finished": false
+      },
+      {
+        "label": "Semester 3",
+        "start": "",
+        "end": "",
+        "finished": false
+      },
+      {
+        "label": "Semester 4",
+        "start": "",
+        "end": "",
+        "finished": false
+      },
+      {
+        "label": "Semester 5",
+        "start": "",
+        "end": "",
+        "finished": false
+      },
+      {
+        "label": "Semester 6",
+        "start": "",
+        "end": "",
+        "finished": false
+      },
+      {
+        "label": "Semester 7",
+        "start": "",
+        "end": "",
+        "finished": false
+      },
+      {
+        "label": "Semester 8",
+        "start": "",
+        "end": "",
+        "finished": false
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "seedhi",
+      "title": "Seedhi",
+      "kind": "Project",
+      "season": 1,
+      "date": "2026-12-22",
+      "summary": "An unfinished physics answer can mean a missing idea or only missing English. Seedhi finds out which one, then gives the help that fits.",
+      "cover": "media/ep-seedhi.webp",
+      "story": "Many engineering students learn physics in Hindi and are then examined in English. When an answer is incomplete, nobody can tell whether the idea is missing or only the words. The two need opposite help.\n\n## How it works\n\n1. The student answers in English.\n2. If something is missing, Seedhi asks a more direct question, still in English.\n3. If it is still missing, Seedhi asks the same question in Hindi or Hinglish.\n4. Found in Hindi means a likely language gap, so the student gets useful words and a sentence frame. Missing in both means a likely concept gap, so the student gets a hint and a worked example.\n5. The student writes the English answer again. Seedhi never writes it for them.\n\n## What it is careful about\n\n- It runs offline with fixed rules. An AI check can be added, and then a gap is named only when both checks agree.\n- When it cannot tell, it says so and says why.\n- There are no accounts, names, marks or rankings.",
+      "learned": "",
+      "tools": [
+        "Python",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Gemini (optional)"
+      ],
+      "crew": [
+        "Team Abyss"
+      ],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/Voidkoji/Seedhi"
+        }
+      ],
+      "big": true,
+      "soon": false
+    },
+    {
+      "id": "website",
+      "title": "This website",
+      "kind": "Special",
+      "season": 1,
+      "date": "2026-12-24",
+      "summary": "A painted rooftop town that lives through one day as you scroll, with a wardrobe that changes the weather.",
+      "cover": "media/ep-website.webp",
+      "story": "I wanted one place that could hold four years of work without being rebuilt every semester. So the site is a set of separate pieces that hang on a rail. Any piece can be added, moved or taken off without touching the others.\n\n## How it works\n\n- The town is one painting with separate maps for daylight, low sun and lamps. A shader mixes them, so the same painting can be noon or midnight.\n- An outfit is a single small file. It holds the colours, the weather and what the student on the roof is wearing.\n- Photos are resized in the browser before they are saved, and the hidden location data is removed.\n- The pages are plain files, so hosting is free and there is no database to look after.\n\nThe site was built with Claude. I run it, fill it and change it.",
+      "learned": "Make the thing easy to add to, and you will actually add to it.",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "WebGL",
+        "Node.js"
+      ],
+      "crew": [],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/Voidkoji/voidkoji.github.io"
+        }
+      ],
+      "big": false,
+      "soon": false
+    },
+    {
+      "id": "atm",
+      "title": "ATM Simulator Pro",
+      "kind": "Project",
+      "season": 1,
+      "date": "2026-08-24",
+      "summary": "An ATM for the terminal, written in C: three users, a PIN that locks, a withdrawal limit and a summary at the end.",
+      "cover": "media/ep-atm.webp",
+      "story": "This started as a class assignment for a basic ATM. I kept going: more than one user, a daily limit, PIN changes and a session summary.\n\n## What it does\n\n- Three users, each with their own PIN and balance.\n- Three wrong PINs block the account.\n- Withdrawals stop at Rs 5,000, counted across the whole session.\n- Changing the PIN asks for the old one first, then the new one twice.\n- On the way out it prints the totals for deposits and withdrawals.\n\n## What it practises\n\nMenus with switch-case, input checks with do-while loops, and running totals that carry through a whole session.",
+      "learned": "",
+      "tools": [
+        "C"
+      ],
+      "crew": [],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/Voidkoji/ATM-simulation-Pro"
+        }
+      ],
+      "big": false,
+      "soon": false
+    },
+    {
+      "id": "cafe-billing",
+      "title": "Cafe billing system",
+      "kind": "Project",
+      "season": 1,
+      "date": "2026-08-20",
+      "summary": "Take an order from a small cafe menu and get a bill with the right discount already applied.",
+      "cover": "media/ep-cafe-billing.webp",
+      "story": "A command-line till for a small cafe. You keep adding items until you check out, and the program works out the bill.\n\n## What it does\n\n- Five items on the menu, ordered in a loop.\n- 10% off from Rs 200 and 15% off from Rs 500, worked out by itself.\n- A bill with the total, the discount and the amount to pay.\n\n## What it practises\n\nOne program that needs loops, switch-case and an if-else ladder to work together.",
+      "learned": "",
+      "tools": [
+        "C"
+      ],
+      "crew": [],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/Voidkoji/cafe-billing-system"
+        }
+      ],
+      "big": false,
+      "soon": false
+    },
+    {
+      "id": "first-programs",
+      "title": "First programs in C",
+      "kind": "Project",
+      "season": 1,
+      "date": "2026-08-19",
+      "summary": "A unit converter, a BMI calculator, a calculator, a vowel checker and a very small ATM. Everyone starts somewhere.",
+      "cover": "media/ep-first-programs.webp",
+      "story": "Five small programs, each one built to practise one or two ideas.\n\n- **Unit converter:** kilometres to miles, kilograms to pounds, and Celsius to Fahrenheit both ways.\n- **BMI calculator:** height and weight in, a category out.\n- **Calculator:** four operations, and it refuses to divide by zero.\n- **Vowel checker:** one switch with ten cases.\n- **Small ATM:** a loop that keeps going until the balance runs out.",
+      "learned": "",
+      "tools": [
+        "C"
+      ],
+      "crew": [],
+      "links": [
+        {
+          "label": "Unit converter",
+          "url": "https://github.com/Voidkoji/unit-converter"
+        },
+        {
+          "label": "BMI calculator",
+          "url": "https://github.com/Voidkoji/bmi_calculator"
+        },
+        {
+          "label": "The other three",
+          "url": "https://github.com/Voidkoji/c-fundamentals"
+        }
+      ],
+      "big": false,
+      "soon": false
+    }
+  ]
+}

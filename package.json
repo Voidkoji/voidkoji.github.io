@@ -1,0 +1,14 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An anime portfolio with a wardrobe.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/index.js",
+    "phone": "node server/index.js --phone",
+    "build": "node server/build.js",
+    "test": "node --test"
+  }
+}

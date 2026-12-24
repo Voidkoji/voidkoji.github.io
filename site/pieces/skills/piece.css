@@ -1,0 +1,8 @@
+.piece-skills { padding: clamp(80px, 12vh, 130px) 0; }
+.piece-skills .lead { margin-top: 18px; }
+.states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 30px 44px; margin-top: 40px; }
+.states h3 { display: flex; align-items: center; gap: 11px; font-size: 27px; padding-bottom: 13px; border-bottom: 3px solid var(--ink); }
+.states svg { width: 34px; height: 34px; padding: 4px; border-radius: 9px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; background: var(--ink); }
+.states .st0 svg { background: var(--accent); stroke: var(--accent-ink); } .states .st1 svg { background: var(--pencil); }
+.states ul { list-style: none; } .states li { padding: 13px 0; border-bottom: 1.5px solid var(--rule); display: grid; gap: 1px; }
+.states b { font-size: 1.08em; } .states li span, .states li a { color: var(--ink-2); } .states .st2 b { color: var(--ink-2); }

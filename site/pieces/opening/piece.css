@@ -1,0 +1,21 @@
+/* The gap at the bottom lets the sheet of paper below peek in, so people know to scroll. */
+.piece-opening { height: calc(100svh - 26px); min-height: 520px; overflow: clip; }
+.piece-opening .name { position: absolute; top: clamp(84px, 13svh, 150px); left: max(20px, calc(50vw - 63svh)); --fit: min(calc(39vw / var(--em)), 14vw); font: 400 min(calc(46svh / var(--n)), var(--fit), 260px)/.93 var(--display); letter-spacing: -.012em; color: #fff; text-shadow: 0 .03em .12em rgb(15 50 140 / .45); }
+.piece-opening .l { display: block; width: max-content; }
+/* the painted world draws the name itself, so this one steps aside for it */
+.lit .piece-opening .name { color: transparent; text-shadow: none; transition: color .5s .1s, text-shadow .5s .1s; }
+.piece-opening .alt { position: absolute; top: clamp(92px, 14svh, 160px); right: clamp(20px, 5vw, 80px); font: 400 clamp(22px, 2.6vw, 38px)/1.3 var(--display); }
+.piece-opening .alt.down { writing-mode: vertical-rl; letter-spacing: .1em; }
+.piece-opening .air { position: absolute; left: max(20px, calc(50vw - 63svh)); bottom: clamp(118px, 17svh, 170px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; max-width: min(420px, 100vw - 40px); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 4px 12px 12px 12px; padding: 7px 16px 8px 14px; line-height: 1.3; }
+.piece-opening .air b::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 50%; border: 2.5px solid var(--ink); vertical-align: -1px; }
+.piece-opening .air.live b::before { background: var(--accent); }
+.piece-opening .air span { color: var(--ink-2); font-size: .92em; }
+/* one line about you, set like a subtitle */
+.piece-opening .sub { position: absolute; inset: auto 20px clamp(30px, 5.2svh, 54px); margin-inline: auto; max-width: 30em; text-align: center; text-wrap: balance; color: #fff; font: 700 clamp(18px, 2.05vw, 29px)/1.34 var(--body); -webkit-text-stroke: .27em var(--ink); paint-order: stroke fill; stroke-linejoin: round; }
+@media (max-aspect-ratio: 21/20) {
+  .piece-opening .name { left: 20px; top: clamp(74px, 10.5svh, 110px); --fit: calc((100vw - 44px) / var(--em)); font-size: min(calc(30svh / var(--n)), var(--fit), 160px); }
+  .piece-opening .alt { display: none; }
+  .piece-opening .sub { bottom: 20px; }
+  .piece-opening .air { left: 16px; bottom: clamp(98px, 12.6svh, 112px); padding: 5px 13px 6px 11px; font-size: 15px; }
+}
+@media (max-height: 560px) { .piece-opening .air { display: none; } }

@@ -1,0 +1,28 @@
+{
+  "name": "Priyam Kundu",
+  "short": "Priyam",
+  "nameAccent": "プリヤム",
+  "tagline": "First-year engineering student. I take photographs, and I’m learning to build things.",
+  "email": "voidkoji07@gmail.com",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/Voidkoji" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/priyam-kundu-16a33041b/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/non.literal/" }
+  ],
+  "address": "https://voidkoji.github.io/",
+  "shareImage": "media/share-priyam-kundu.jpg",
+  "outfit": "summer",
+  "visitorsCanChange": true,
+  "accents": true,
+  "order": [
+    { "piece": "opening", "on": true },
+    { "piece": "character", "on": true },
+    { "piece": "episodes", "on": true },
+    { "piece": "skills", "on": true },
+    { "piece": "photos", "on": true },
+    { "piece": "reels", "on": false },
+    { "piece": "journal", "on": false },
+    { "piece": "note", "on": false },
+    { "piece": "ending", "on": true }
+  ]
+}

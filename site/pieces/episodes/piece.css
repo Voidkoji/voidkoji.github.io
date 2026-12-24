@@ -1,0 +1,61 @@
+.piece-episodes .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px 50px; align-items: end; }
+/* eight volumes on a shelf; each one gets thicker with every episode in it */
+.shelf { list-style: none; display: flex; align-items: flex-end; gap: 5px; padding: 0 12px; border-bottom: 11px solid #9a6a42; box-shadow: 0 2.5px 0 var(--ink), 0 13.5px 0 -11px var(--ink); outline: 0; position: relative; }
+.shelf::before { content: ""; position: absolute; inset: auto 0 0; height: 2.5px; background: var(--ink); }
+.shelf li { --w: calc(38px + var(--eps) * 7px); width: var(--w); height: clamp(150px, 15vw, 196px); }
+.shelf li:nth-child(3n) { height: clamp(142px, 14.2vw, 186px); }
+.shelf li > * { display: flex; flex-direction: column; align-items: center; gap: 9px; height: 100%; padding: 9px 0 10px; border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0; background: var(--c); color: #fff; text-decoration: none; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.shelf b { font: 400 21px/1 var(--display); }
+.shelf span { writing-mode: vertical-rl; font: 700 14px/1 var(--body); white-space: nowrap; }
+.shelf a:hover { transform: translateY(-12px); }
+.shelf .soon > *, .shelf .done > div { background: rgb(251 252 255 / .9); color: var(--ink); border-style: dashed; }
+.shelf .live > * { background: var(--accent); color: var(--accent-ink); border-style: solid; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+.kinds button { min-height: 44px; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 9px; background: var(--paper); font-weight: 700; }
+.kinds [aria-pressed=true] { background: var(--ink); color: #fff; }
+.season { margin-top: clamp(50px, 8vh, 84px); scroll-margin-top: 90px; }
+.season h3 { font-size: clamp(32px, 4vw, 52px); display: inline-block; }
+.season .when { display: inline-block; margin-left: 14px; background: var(--paper); border-radius: 7px; padding: 3px 12px; font-weight: 700; vertical-align: 7px; }
+.season .when b { margin-left: 10px; background: var(--accent); color: var(--accent-ink); border-radius: 5px; padding: 1px 8px; }
+.season .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 20px; }
+.ep { display: flex; flex-direction: column; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 5px 5px 14px 14px; padding: 10px 10px 0; }
+/* The first card grows by just enough that every row comes out full, however many episodes there are. */
+.fill1 .ep:first-child { grid-column: 1/-1; } .fill2 .ep:first-child, .fill0 .ep:first-child { grid-column: span 2; } .fill0 .ep:first-child { grid-row: span 2; }
+.frame { position: relative; display: block; aspect-ratio: 16/9; overflow: hidden; background: #3f8fe9; text-decoration: none; border: 2.5px solid var(--ink); }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.frame:hover img { transform: scale(1.045); }
+.frame strong { position: absolute; left: 16px; right: 16px; bottom: 12px; font: 400 clamp(24px, 2.4vw, 32px)/1.04 var(--display); text-wrap: balance; }
+.ep:first-child .frame strong { font-size: clamp(30px, 4.6vw, 62px); left: 24px; bottom: 20px; }
+.fill1 .ep:first-child .frame { aspect-ratio: 2.35/1; } .fill0 .ep:first-child .frame { aspect-ratio: auto; flex: 1; min-height: 300px; } .fill0 .ep:first-child .frame img { position: absolute; inset: 0; } .fill0 .ep:first-child .cap { flex: none; }
+.ep .cap { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; flex: 1; padding: 14px 8px 16px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--ink-2); font-size: .94em; }
+.meta b { background: var(--ink); color: #fff; padding: 1px 10px; border-radius: 6px; }
+/* the letterboxed "next time" at the end */
+.preview { position: relative; margin-top: clamp(50px, 8vh, 84px); border: 2.5px solid var(--ink); background: #0e1230; color: #fff; padding-block: clamp(20px, 3vw, 36px); overflow: hidden; }
+.preview > img { width: 100%; height: clamp(230px, 27vw, 330px); object-fit: cover; object-position: 50% 62%; }
+.preview > div { position: absolute; inset: auto clamp(18px, 4vw, 48px) clamp(38px, 6vw, 72px); }
+.preview h3 { font-size: clamp(34px, 5vw, 64px); }
+.preview p { font-weight: 700; text-shadow: 0 0 8px #0e1230, 0 0 18px #0e1230, 0 1px 3px #0e1230; }
+.preview .big-line { font-size: clamp(18px, 2vw, 25px); line-height: 1.35; margin-top: 10px; }
+/* one episode, opened */
+.ep-win { width: min(940px, 100vw - 24px); max-height: min(92vh, 1000px); overflow: auto; border: 3px solid var(--ink); border-radius: 6px 6px 18px 18px; margin: auto; overscroll-behavior: contain; }
+.ep-win header { position: relative; border-bottom: 3px solid var(--ink); }
+.ep-win header img { width: 100%; height: clamp(200px, 40vh, 400px); object-fit: cover; }
+.ep-win h3 { position: absolute; left: clamp(18px, 4vw, 40px); right: 20px; bottom: 20px; font-size: clamp(34px, 6vw, 68px); }
+.ep-win .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: 30px 44px; padding: clamp(22px, 4vw, 40px); }
+.ep-win .lead { font-weight: 700; margin-bottom: 1.1em; background: none; padding: 0; display: block; }
+.ep-win .learned { margin-top: 26px; padding: 16px 20px; border: 2px solid var(--pencil); border-radius: 4px 14px 14px 14px; font: 600 1.06em/1.55 var(--hand); }
+.ep-win .learned b { display: block; color: var(--pencil); }
+.ep-win dt { color: var(--ink-2); font-size: .92em; }
+.ep-win dd { font-weight: 700; }
+.ep-win dl > div + div { margin-top: 15px; }
+.ep-win .go { display: grid; gap: 14px; padding-top: 8px; }
+dialog:target { display: block; }
+@media (max-width: 980px) { .piece-episodes .top { grid-template-columns: minmax(0, 1fr); } .shelf { justify-self: start; max-width: 100%; } .season .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .season .grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } .season .grid .ep { grid-column: auto; grid-row: auto; } .season .grid .ep .frame { aspect-ratio: 16/9; flex: none; min-height: 0; }
+  .shelf { gap: 3px; padding-inline: 6px; } .shelf li { --w: calc(32px + var(--eps) * 5px); flex: 0 1 var(--w); height: 146px; } .shelf li:nth-child(3n) { height: 138px; }
+  .shelf b { font-size: 18px; } .shelf span { font-size: 13px; }
+  .season .when { margin-left: 0; display: table; margin-top: 8px; }
+  .ep-win .in { grid-template-columns: minmax(0, 1fr); }
+}

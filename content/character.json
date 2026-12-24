@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "title": "Character sheet",
+    "accent": "キャラクター設定",
+    "role": "Engineering student, first year",
+    "bio": "I’m in the first year of an engineering degree. Most days I’m learning to take better photographs, or trying to build something that works.\n\nThis site grows with me. Each semester is a season, and everything I finish becomes an episode.",
+    "portrait": "",
+    "facts": [
+      {
+        "label": "Studying",
+        "value": "Engineering"
+      },
+      {
+        "label": "Also known as",
+        "value": "Voidkoji"
+      },
+      {
+        "label": "Usually carrying",
+        "value": "A camera"
+      },
+      {
+        "label": "Learning now",
+        "value": "C++, photography, video editing"
+      },
+      {
+        "label": "Motto",
+        "value": "Building in silence"
+      },
+      {
+        "label": "Final form",
+        "value": "Not revealed yet"
+      }
+    ],
+    "cv": ""
+  },
+  "items": []
+}
