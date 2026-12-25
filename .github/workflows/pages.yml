@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # A typo in content/ stops here, and the site stays as it was.
+      - run: node --test tests/content.test.js
       - run: node server/build.js
       # The site was first online at /site/. Keep that address alive: its files stay for pages that are still open, and visitors go to the main address.
       - run: |
