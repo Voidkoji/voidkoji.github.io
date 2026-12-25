@@ -45,6 +45,8 @@ If it says GitHub has changes this computer does not have, open a terminal in th
 - Hosting is GitHub Pages: free, no card, no expiry. It is already switched on.
 - To use your own domain later, buy one and add it under Settings, Pages, Custom domain. Then put the new address into **You**, under When someone shares your site.
 
+**Try a bigger change safely:** on GitHub, press the pencil, edit, then choose **Create a new branch and start a pull request** when you commit. The change waits there while GitHub checks it. A green tick means it is safe, so press **Merge pull request** and it goes live.
+
 ## 4. Edit from your phone
 
 **At home:** close the black window, open a terminal in this folder and run `npm run phone`. It prints an address and a password. Open that address on your phone, on the same Wi-Fi, and add photos straight from the gallery. Use this on your own Wi-Fi only.
@@ -70,6 +72,7 @@ Open **CLAUDE.md**. It explains the whole project to an AI, and has ready-made r
 - **"The program is not running":** the black window was closed. Start it again. Nothing saved is lost.
 - **A photo will not upload:** iPhones save HEIC files. Set Camera to Most Compatible, or export as JPEG.
 - **The site did not change after Publish:** wait a minute, then press Ctrl+F5 on the site, because browsers keep the old page for up to ten minutes. If it is still old, open the Actions tab in this repository. A red mark there has the reason inside.
+- **A red mark in the Actions tab after you edited a file on GitHub:** the site noticed a mistake and stayed as it was. Open the red run, then the red step. It names the file and what to fix, such as a missing comma, a wrong date or a picture that is not there.
 - **You broke something in the code:** run `npm test`. It names what is wrong. GitHub also has every older version.
 
 ## What is in the box
