@@ -88,3 +88,4 @@ pre{margin:.6em 0;white-space:pre;overflow-x:auto}.coach pre,.learned pre{backgr
   .side{display:flex;flex-wrap:wrap;gap:4px 16px}.me{margin-left:4%!important}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:400px){nav{padding-left:4px;padding-right:4px}nav a{padding:8px 7px;font-size:.86rem}}
