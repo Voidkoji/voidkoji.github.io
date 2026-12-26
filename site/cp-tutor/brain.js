@@ -9,10 +9,11 @@ const read = (k, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem
 
 /* ---------- memory ---------- */
 const blank = () => ({
-  v: 1, cfg: { handle: '', lang: 'C++', goalRating: '', goalDate: '', first: 'gemini', rules: '', theme: '' },
-  user: null, hist: null, cur: null, sessions: [], contests: [], lock: null, vc: null, picks: null, skip: [], report: null, use: {}
+  v: 1, cfg: { handle: '', lang: 'C++', goalRating: '', goalDate: '', first: 'gemini', rules: '', theme: '', mins: 15, weather: '', still: false, chime: true, sound: '' },
+  user: null, hist: null, cur: null, sessions: [], contests: [], lock: null, vc: null, picks: null, skip: [], report: null, use: {},
+  flight: null, best: null, round: null, rest: null, places: {}, days: {}
 });
-const fix = s => ({ ...s, cfg: { ...blank().cfg, ...s.cfg } });
+const fix = s => ({ ...blank(), ...s, cfg: { ...blank().cfg, ...s.cfg } });
 let S = fix(read('cp-tutor', blank()));
 let K = read('cp-tutor-keys', { gemini: { key: '' }, groq: { key: '' }, other: { key: '', base: '', model: '' } });
 
@@ -259,7 +260,7 @@ async function ask(sys, msgs, o = {}) {
     if (soon < 45e3 && round < 2) { onWait(`Free limit reached. Trying again in ${Math.ceil(soon / 1e3)} seconds.`); await sleep(soon + 400); onWait(''); continue; }
     err = refused || !limited && err;
     if (err) throw Error(`${NAMES[err.id]}: ${err.message}`);
-    throw Error('The free limits are used up for now. Wait a while, add another free key in Settings, or use "Copy for another chatbot" to carry on there.');
+    throw Error('The free limits are used up for now. Wait a while, add another free key in Settings, or use "Copy to a chatbot" to carry on there.');
   }
 }
 function parseJson(t) { try { return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { return null; } }
