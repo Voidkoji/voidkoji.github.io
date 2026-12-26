@@ -107,7 +107,8 @@ async function answer(s, kind) {
     if (!s.notes) await prep(s);
     const { t, by } = await ask(small => brief(s, small), small => talk(s, small));
     const stage = [...t.matchAll(/STAGE\s*[:=]\W*([a-z_]+)/gi)].pop()?.[1].toLowerCase();
-    let text = t.replace(/[*_`\s]*\bSTAGE\s*[:=][^\n]*/gi, '').trim();
+    let text = t.replace(/[ \t]*[*_`]{0,2}\bSTAGE\s*[:=][^\n]*/gi, '').trim();
+    if (text.split('```').length % 2 === 0) text += '\n```'; // close a code block that was cut off
     if (s.lvl < 5 && kind !== 'kit') text = text.replace(/```[\s\S]*?```/g, b => b.split('\n').length > 14 ? '**The coach wrote full code here. It stays hidden until the solution level.**' : b);
     s.msgs.push({ r: 'coach', t: text || 'I lost my thread. Say that again in one or two sentences.', by, at: now() });
     if (STAGES[stage] && kind !== 'kit') { s.stage = stage; if (SLIPS[stage]) s.slips[stage] = (s.slips[stage] || 0) + 1; }
