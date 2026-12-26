@@ -90,7 +90,7 @@ function prep(s) { // the coach solves the problem privately while the student t
   return prepping[s.id] = (async () => {
     let n = null;
     try {
-      const { t } = await ask(() => PREP, small => [{ r: 'me', t: problemText(s, small ? 5000 : 16000) + (s.edit ? `\n\nEDITORIAL\n${cut(s.edit, small ? 3500 : 14000)}` : '') }], { json: true });
+      const { t } = await ask(() => PREP, small => [{ r: 'me', t: problemText(s, small ? 5000 : 16000) + (s.edit ? `\n\nEDITORIAL\n${cut(s.edit, small ? 3500 : 14000)}` : '') }], { json: true, think: 'medium' });
       n = parseJson(t) || { approach: cut(t, 6000), confidence: 'medium' };
     } catch { /* the coach still works, only less sure of itself */ }
     delete prepping[s.id];
@@ -104,8 +104,8 @@ async function answer(s, kind) {
   s.msgs = s.msgs.filter(m => m.r !== 'err');
   work('The coach is reading your work');
   try {
-    if (!s.notes) await prep(s);
-    const { t, by } = await ask(small => brief(s, small), small => talk(s, small));
+    if (!s.notes) await Promise.race([prep(s), sleep(15e3)]); // never hold the reply for long; the notes join in when ready
+    const { t, by } = await ask(small => brief(s, small), small => talk(s, small), { think: s.notes ? 'low' : 'medium' });
     const stage = [...t.matchAll(/STAGE\s*[:=]\W*([a-z_]+)/gi)].pop()?.[1].toLowerCase();
     let text = t.replace(/[ \t]*[*_`]{0,2}\bSTAGE\s*[:=][^\n]*/gi, '').trim();
     if (text.split('```').length % 2 === 0) text += '\n```'; // close a code block that was cut off
@@ -229,7 +229,7 @@ function desk(s) {
   else if (first) foot = `<form id="logic"><h2>Your logic first</h2><div class="tabs" role="group" aria-label="Where are you?"><button type="button" data-do="idea" aria-pressed="${!stuck}">I have an idea</button><button type="button" data-do="stuck" aria-pressed="${stuck}">I am stuck</button></div>${stuck
     ? field('l_own', 'The problem in your own words', { rows: 2 }) + field('l_brute', 'The slowest way that would still be correct', { rows: 2 }) + field('l_small', 'The answers for the smallest cases, worked out by hand', { rows: 3 })
     : field('l_idea', 'What would you do, why does it work, and how many steps does it take?', { rows: 6, ph: 'Sort the array, then ... This works because ... It takes O(n log n).' })}<button class="btn" ${busy ? 'disabled' : ''}>Show the coach</button></form>${wait}`;
-  else foot = `${wait}<form id="chat"><label for="msg">Your answer, or your code</label><textarea class="in${isCode(D.msg || '') ? ' code' : ''}" id="msg" name="msg" rows="4"></textarea><div class="acts"><button class="btn" ${busy ? 'disabled' : ''}>Send</button>${s.c && S.cfg.handle ? btn('verdict', 'Check my submission', 'btn line', busy) : ''}${s.code ? btn('kit', 'Make a stress test', 'btn line', busy) : ''}</div></form>`;
+  else foot = `${wait || (s.msgs.at(-1).r === 'me' ? `<p class="wait">This message has no answer yet. ${btn('again', 'Ask the coach again', 'text')}</p>` : '')}<form id="chat"><label for="msg">Your answer, or your code</label><textarea class="in${isCode(D.msg || '') ? ' code' : ''}" id="msg" name="msg" rows="4"></textarea><div class="acts"><button class="btn" ${busy ? 'disabled' : ''}>Send</button>${s.c && S.cfg.handle ? btn('verdict', 'Check my submission', 'btn line', busy) : ''}${s.code ? btn('kit', 'Make a stress test', 'btn line', busy) : ''}</div></form>`;
   const next = s.lvl === 4 ? 'Show the solution' : s.lvl > 4 ? 'Solution shown' : 'Take a hint';
   return `<div class="desk"><aside><div class="tether">${balloon(s.kind, s.lvl)}<ol class="string">${LEVELS.slice(1).map((n, i) => `<li class="${i < s.lvl ? 'on' : ''}">${n}</li>`).join('')}</ol></div>
 <p class="level">${s.lvl ? `Hint ${s.lvl} of 5: ${LEVELS[s.lvl].toLowerCase()}` : 'No hints used'}</p>${s.done || s.solved ? '' : btn('hint', next, 'btn', first || busy || s.lvl > 4)}
@@ -271,7 +271,7 @@ ${done.length ? `<section class="sheet"><h2>What you learned</h2><p>Read these b
   },
   settings() {
     const c = S.cfg, use = S.use[dk()] || {};
-    return `<section class="sheet narrow"><h1>Settings</h1><form id="settings"><h2>You</h2>${field('c_handle', 'Codeforces handle', { v: c.handle })}${pickOne('c_lang', 'Language', [['C++', 'C++'], ['Python', 'Python'], ['Java', 'Java']], c.lang)}${field('c_goalRating', 'Target rating', { type: 'number', v: c.goalRating })}${field('c_goalDate', 'Club selection date', { type: 'date', v: c.goalDate })}
+    return `<section class="sheet narrow"><h1>Settings</h1><form id="settings"><h2>You</h2>${field('c_handle', 'Codeforces handle', { v: c.handle })}${pickOne('c_lang', 'Language', [['C++', 'C++'], [FROM_C, 'C++, coming from C'], ['C', 'C'], ['Python', 'Python'], ['Java', 'Java']], c.lang)}${field('c_goalRating', 'Target rating', { type: 'number', v: c.goalRating })}${field('c_goalDate', 'Club selection date', { type: 'date', v: c.goalDate })}
 <h2>AI services</h2><p>The coach asks the first one. When a free limit runs out it moves to the next.</p>${field('c_gemini', 'Gemini key', { type: 'password', v: K.gemini.key, help: '<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>' })}${field('c_groq', 'Groq key', { type: 'password', v: K.groq.key, help: '<a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq console</a>' })}
 <details ${K.other.base ? 'open' : ''}><summary>Add another service</summary><p class="help">Anything that speaks the OpenAI format works: OpenRouter, Cerebras, Mistral, or Ollama on your laptop.</p>${field('c_base', 'Address', { v: K.other.base, ph: 'https://openrouter.ai/api/v1' })}${field('c_model', 'Model', { v: K.other.model })}${field('c_other', 'Key', { type: 'password', v: K.other.key })}</details>
 ${pickOne('c_first', 'Ask first', [['gemini', 'Gemini'], ['groq', 'Groq'], ['other', 'The other service']], c.first)}<div class="acts"><button class="btn">Save settings</button>${btn('check', busy ? esc(busy) + '...' : 'Check connections', 'btn line', busy)}</div></form>
@@ -316,9 +316,9 @@ const DO = {
     s.lvl++; s.hintAt = now(); pop = 'down';
     say(s, `I pressed Take a hint. The hint level is now ${s.lvl} (${LEVELS[s.lvl]}). Give me that hint and nothing beyond it.`, 'hint', { n: s.lvl }); pop = '';
   },
-  again() { const s = cur(), e = s.msgs.at(-1); answer(s, e.kind); },
+  again() { const s = cur(), e = s.msgs.at(-1); answer(s, e.kind || e.k); },
   verdict() { checkVerdict(cur()); },
-  kit() { say(cur(), KIT(S.cfg.lang), 'kit'); },
+  kit() { say(cur(), KIT(S.cfg.lang.split(' (')[0]), 'kit'); },
   solved() { const s = cur(); if (twice('solved' + s.id, s.c && S.cfg.handle ? '"Check my submission" confirms it with Codeforces. Press again if it was accepted somewhere else.' : 'Press again if the judge accepted it.')) { s.solved = now(); s.stage = 'solved'; pop = 'up'; save(); render(); pop = ''; } },
   copy() { copy(portable(cur()), 'Copied. Paste it into any chatbot to carry on there.'); },
   copyall() { copy(portable(), 'Copied. Paste it into any chatbot, then send a problem and your logic.'); },
@@ -410,6 +410,7 @@ async function chooseContest() {
   const c = l[Math.random() * l.length | 0]; if (c) S.vc = { id: c.id, name: c.name, d: c.d }; save();
 }
 async function boot() {
+  if (cur()) prep(cur());
   if (!brains().length) return; // wait for the setup, so the first problems fit the real rating
   try { await sync(); render(); await picks(); render(); await contests(); if (!S.vc && !S.lock) await chooseContest(); trouble = ''; }
   catch (e) { trouble = e.message; }
@@ -443,7 +444,7 @@ addEventListener('storage', e => { if (e.key === 'cp-tutor') { S = fix(read('cp-
 onWait = t => { if (t) busy = t; else busy = 'Trying again'; render(); };
 setInterval(() => {
   const s = cur(), w = $('#waited'), l = $('#left');
-  if (w) w.textContent = `, ${Math.round((now() - since) / 1e3)} s`;
+  if (w) { const n = Math.round((now() - since) / 1e3); w.textContent = `, ${n} s${n > 14 ? '. Slow right now, still working' : ''}`; }
   if (l) { l.textContent = clock(Math.max(0, (S.lock.end - now()) / 1e3)); if (!locked()) { location.hash = '#contest'; render(); } }
   if (s && !s.solved && !s.done && !locked() && view() === 'train' && document.visibilityState === 'visible') { s.spent++; const c = $('#clock'); if (c) c.textContent = clock(s.spent); if (s.spent % 20 === 0) save(); }
 }, 1000);

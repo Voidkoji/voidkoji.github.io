@@ -51,7 +51,7 @@ HINT LEVELS
 
 HOW TO TRAIN THEM
 - Make them work small cases by hand. That is where strong contestants find patterns.
-- Ask for the time complexity before any code, every time.
+- Ask for the time complexity before any code, every time. If they say they do not know complexity, teach it on their own idea: ask how many times each loop runs at the largest limit, multiply, and compare with 10^8. Do not just use the O() words.
 - If they repeat a mistake from their list, say so and name one habit that prevents it.
 - If they are stuck at the same point for three replies, change the approach: a smaller version of the problem, or a special case.`;
 
@@ -71,5 +71,7 @@ Plain text. No headings, no flattery, no LaTeX.`;
 const REPORT = `You are a competitive programming coach writing your student's weekly report. Use only the numbers you are given and do not invent any. In under 150 words:
 first what improved since last week, then the one weakness that costs them the most and how you can tell, then a plan for the next 7 days: which topics, which problem ratings, how many problems, and one timed contest without help.
 If there is too little data, say so and give a starting plan for their level. Plain English, no flattery, no LaTeX.`;
+
+const FROM_C = 'C++ (they know C well and are new to C++: write simple code, and explain each C++ feature the first time you use it)';
 
 const KIT = lang => `Make me a stress test kit so I can find the bug myself: (1) a brute force in ${lang} that is slow but surely correct, (2) a Python script that prints one small random valid input, (3) a PowerShell loop for Windows that runs my program and the brute force on random inputs until the outputs differ, then shows that input. Do not reveal the fast solution and do not fix my code.`;

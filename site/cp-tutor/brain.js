@@ -160,8 +160,9 @@ function brains() { // the order they are tried in
 }
 
 const fail = (status, message, wait) => Object.assign(Error(message), { status, wait });
-async function post(url, head, body, ms) {
-  const c = new AbortController(), timer = setTimeout(() => c.abort(), ms);
+async function post(url, head, body, o) {
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), o.ms);
+  o.stops?.push(() => c.abort());
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...head }, body: JSON.stringify(body), signal: c.signal });
     const x = await r.text(); let j = {};
@@ -176,20 +177,21 @@ async function post(url, head, body, ms) {
     throw e;
   } finally { clearTimeout(timer); }
 }
-async function callGemini(model, sys, msgs, o) {
+async function callGemini(id, model, sys, msgs, o, plain) {
   const j = await post(`${GEMINI}models/${model}:generateContent`, { 'x-goog-api-key': K.gemini.key }, {
     systemInstruction: { parts: [{ text: sys }] },
     contents: msgs.map(m => ({ role: m.r === 'me' ? 'user' : 'model', parts: [{ text: m.t }] })),
-    ...(o.json && { generationConfig: { responseMimeType: 'application/json' } })
-  }, o.ms);
+    generationConfig: { ...(o.json && { responseMimeType: 'application/json' }), ...(!plain && { thinkingConfig: { thinkingLevel: o.think } }) }
+  }, o).catch(e => { if (!plain && e.status === 400 && /think/i.test(e.message)) return null; throw e; });
+  if (!j) return callGemini(id, model, sys, msgs, o, true); // this model has no thinking setting
   return (j.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
 }
 async function callOpenAI(id, model, sys, msgs, o) { // Groq and anything else that speaks the OpenAI format
   const j = await post((id === 'groq' ? GROQ : K.other.base.replace(/\/+$/, '')) + '/chat/completions', K[id].key ? { Authorization: 'Bearer ' + K[id].key } : {}, {
     model, messages: [{ role: 'system', content: sys }, ...msgs.map(m => ({ role: m.r === 'me' ? 'user' : 'assistant', content: m.t }))],
-    ...(id === 'groq' && { max_completion_tokens: o.json ? 4500 : 2200 }), // the free plan counts tokens per minute
-    ...(/gpt-oss/.test(model) && { reasoning_effort: o.json ? 'medium' : 'low' })
-  }, o.ms);
+    ...(id === 'groq' && { max_completion_tokens: o.json ? 4500 : o.think === 'low' ? 2200 : 3000 }), // the free plan counts tokens per minute
+    ...(/gpt-oss/.test(model) && { reasoning_effort: o.think })
+  }, o);
   return j.choices?.[0]?.message?.content || '';
 }
 async function discover(id) { // a model was retired: ask the service what it offers now
@@ -206,33 +208,53 @@ async function discover(id) { // a model was retired: ask the service what it of
 
 const cool = {}; // models that are resting until a time
 let onWait = () => {};
-/* sys and msgs are functions: they get true when the answer must fit a small free limit. */
+/* The first success among running calls, or null when all of them failed or the time is up. */
+const first = (runs, ms) => new Promise(done => {
+  let left = runs.length;
+  runs.forEach(p => p.then(r => { if (r) done(r); else if (!--left) done(null); }));
+  if (ms) setTimeout(() => done(null), ms);
+});
+/* sys and msgs are functions: they get true when the answer must fit a small free limit.
+   If a service is slow, a second one is asked as well and the first answer wins. */
 async function ask(sys, msgs, o = {}) {
-  o = { ms: o.json ? 18e4 : 9e4, ...o };
+  o = { think: 'low', ms: o.json ? 12e4 : 6e4, patience: o.json ? 4e4 : 12e3, ...o };
   if (locked()) throw Error('Your contest is still running. The coach comes back when it ends.');
   for (let round = 0; ; round++) {
-    const list = brains(), dead = {}; let err = null, refused = null, limited = false, soon = Infinity, again = false;
-    if (!list.length) throw Error('Add a free key in Settings to turn the coach on.');
-    for (const [id, model] of list) {
-      const key = id + model;
-      if (dead[id]) continue;
-      if (cool[key] > now()) { limited = true; soon = Math.min(soon, cool[key] - now()); continue; }
+    const rest = brains(), dead = {}, runs = [], stops = [];
+    let err = null, refused = null, limited = false, soon = Infinity, again = false, over = false;
+    if (!rest.length) throw Error('Add a free key in Settings to turn the coach on.');
+    const attempt = async ([id, model]) => {
+      const key = id + model, small = id === 'groq';
       try {
-        const small = id === 'groq';
-        const t = (await (id === 'gemini' ? callGemini(model, sys(small), msgs(small), o) : callOpenAI(id, model, sys(small), msgs(small), o))).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        const t = (await (id === 'gemini' ? callGemini : callOpenAI)(id, model, sys(small), msgs(small), { ...o, stops })).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (!t) throw fail(204, `${model} sent an empty answer.`);
+        if (over) return null;
         const d = dk(); S.use = { [d]: { ...S.use[d], [id]: (S.use[d]?.[id] || 0) + 1 } };
         return { t, by: model.split('/').pop() };
       } catch (e) {
-        if (!('status' in e)) throw e;
+        if (over) return null; // stopped because another one answered first
+        if (!('status' in e)) e.status = -1;
         if (e.status === 429) { limited = true; cool[key] = now() + e.wait; soon = Math.min(soon, e.wait); }
         else if (e.status === 404) { cool[key] = now() + DAY; again = await discover(id).catch(() => false) || again; }
-        else if (e.status >= 500) cool[key] = now() + 2e4;
+        else if (e.status === 408 || e.status >= 500) cool[key] = now() + 3e4;
         else if ([401, 403].includes(e.status) || e.status === 400 && /key/i.test(e.message)) { dead[id] = true; refused = e; }
         if (e.status !== 429) err ||= e;
         e.id = id;
+        return null;
       }
+    };
+    let slow = '', won = null;
+    while (rest.length && !won) {
+      const at = slow ? Math.max(0, rest.findIndex(b => b[0] !== slow)) : 0, [b] = rest.splice(at, 1), key = b[0] + b[1];
+      if (dead[b[0]]) continue;
+      if (cool[key] > now()) { limited = true; soon = Math.min(soon, cool[key] - now()); continue; }
+      const run = attempt(b); let ended = false; run.then(() => ended = true);
+      runs.push(run);
+      won = await first(runs, o.patience);
+      slow = ended ? '' : b[0]; // still thinking: ask a different service next
     }
+    won ||= runs.length ? await first(runs) : null;
+    if (won) { over = true; stops.forEach(f => f()); return won; }
     if (again && round < 2) continue;
     if (soon < 45e3 && round < 2) { onWait(`Free limit reached. Trying again in ${Math.ceil(soon / 1e3)} seconds.`); await sleep(soon + 400); onWait(''); continue; }
     err = refused || !limited && err;

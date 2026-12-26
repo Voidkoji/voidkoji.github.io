@@ -16,3 +16,5 @@ To change something with a free chatbot, paste this file, then the file from the
 **If a model is retired** the tutor finds the current ones by itself. To use a different service, open Settings and fill in "Add another service".
 
 **If every service is down** press "Copy for another chatbot" and carry on in any chatbot with the same rules.
+
+**After changing a file,** raise the number after `?v=` in `index.html`, so browsers load the new version.
